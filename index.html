@@ -1,180 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arfiya Interior Designer | Bespoke Residential Spaces</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FAF8F5;
+            --bg-secondary: #F2EDE4;
+            --text-dark: #1E1C1A;
+            --text-muted: #66605B;
+            --accent: #A67C52;
+            --accent-hover: #8C653F;
+            --white: #FFFFFF;
+            --border: #E2DBD0;
+        }
 
-    <!DOCTYPE html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title></title>
-        <style>
-            body {
-                font-size: 14px;
-                font-family: 'Avenir Next', 'Helvetica Neue', Arial, Helvetica, sans-serif;
-                margin: 20px auto;
-                width: 1200px;
-            }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-            b {
-                font-weight: 600;
-            }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
 
-            table {
-                width: 100%;
-                table-layout: fixed;
-            }
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
 
-            .ghost {
-                padding: 10px;
-                height: 150px;
-                width: 150px;
-                background-color: #FFFE00;
-                display: block;
-                margin: auto;
-                border-radius: 10px;
-            }
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-            .leftpanel {
-                height: 100vh;
-                position: fixed;
-                top: 0;
-                bottom: 0;
-                width: 300px;
-                color: #6c6c6c;
-                overflow-y: auto;
-            }
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
 
-            .leftpanel a {
-                text-decoration: none;
-                color: #6c6c6c;
-            }
+        .brand span {
+            color: var(--accent);
+        }
 
-            .leftpanel ul {
-                margin-left: 20px;
-                padding: 0;
-            }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
 
-            .leftpanel li {
-                cursor: pointer;
-                display: block;
-                padding: 11px 16px;
-            }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
 
-            .leftpanel li:hover {
-                background-color: #f3f3f3;
-            }
+        nav a:hover {
+            color: var(--accent);
+        }
 
-            .leftpanel li.active {
-                background-color: #f3f3f3;
-            }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
 
-            .rightpanel th {
-                text-align: left
-            }
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
 
-            .rightpanel {
-                padding-left: 310px;
-                padding-top: 5px;
-            }
+        /* Hero Section */
+        .hero {
+            padding: 6rem 5% 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
 
-            .rightpanel th, td {
-                padding: 15px;
-                font-weight: normal;
+        .hero-text h1 {
+            font-size: 3.4rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            aspect-ratio: 4/3;
+            background-color: var(--bg-secondary);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section Common */
+        section {
+            padding: 5rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header span {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+        }
+
+        .portfolio-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            background: var(--bg-secondary);
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info span {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.4rem;
+            margin: 0.4rem 0 0.6rem;
+        }
+
+        .portfolio-info p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Design Packages */
+        .packages-bg {
+            background-color: var(--bg-secondary);
+            max-width: 100%;
+        }
+
+        .packages-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .package-card.featured {
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .package-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-tag {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #F2EFEA;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .package-features li::before {
+            content: "✓ ";
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Live Budget Estimator */
+        .estimator-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group select, .form-group input[type="range"] {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--bg-primary);
+        }
+
+        .range-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.92rem;
+            background: var(--bg-primary);
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .estimate-result {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .estimate-result h4 {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .total-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0.5rem 0;
+        }
+
+        .estimate-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+        }
+
+        /* Contact & Footer */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-details p {
+            margin: 1rem 0;
+            color: var(--text-muted);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 5%;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 850px) {
+            .hero, .estimator-box, .contact-grid {
+                grid-template-columns: 1fr;
             }
-            .hidden-div {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
                 display: none;
             }
+        }
+    </style>
+</head>
+<body>
 
-            .bold-headers th {
-                font-weight: 600;
-            }
-            .single_chat {
-                display: flex;
-                justify-content: space-between;
-                padding: 14px 28px;
-                border: none;
-                background-color: #FFFFFF;
-                cursor: pointer;
-                width: 100%;
+    <header>
+        <a href="#" class="brand">Arfiya <span>Interior Designer</span></a>
+        <nav>
+            <ul>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#estimator">Budget Estimator</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#estimator" class="btn">Get Estimate</a>
+    </header>
 
-            }
-            .thread-list {
-                border-bottom: 0.5px solid;
-            }
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Crafting Warm, Functional & Timeless Homes</h1>
+            <p>Tailored 2D/3D spatial layouts, modular kitchens, and complete turnkey residential interiors designed around your lifestyle and budget.</p>
+            <a href="#portfolio" class="btn">Explore Our Work</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="Modern Warm Living Room Design">
+        </div>
+    </div>
 
-            .single_chat:hover {
-                background-color: #e3e3e3;
-            }
-            .thread-list:last-child{
-                border: none;
-            }
-            .icons {
-                left: 50%;
-                transform: translate(120px, 0%);
-                position: absolute;
-                padding-top: 15px;
-            }
-            .back-button {
-                min-height:30px;
-                min-width: 120px;
-                border:none;
-                padding-top: 20px;
-                cursor: pointer;
-            }
+    <!-- Portfolio -->
+    <section id="portfolio">
+        <div class="section-header">
+            <span>Selected Works</span>
+            <h2>Residential Portfolio</h2>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <img class="portfolio-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Living Room Interior">
+                <div class="portfolio-info">
+                    <span>Living Room</span>
+                    <h3>Minimalist Earthern Lounge</h3>
+                    <p>Custom walnut TV console, warm cove lighting, and acoustic wall paneling crafted for open family gatherings.</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <img class="portfolio-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" alt="Modular Kitchen">
+                <div class="portfolio-info">
+                    <span>Modular Kitchen</span>
+                    <h3>Parallel Matte-Finish Kitchen</h3>
+                    <p>Ergonomic L-shaped layout with soft-close tandem drawers, quartz countertop, and concealed tall pantry units.</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <img class="portfolio-img" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80" alt="Master Bedroom">
+                <div class="portfolio-info">
+                    <span>Bedroom</span>
+                    <h3>Serene Master Suite</h3>
+                    <p>Floor-to-ceiling sliding wardrobe, upholstered headboard with integrated reading lights, and calm neutral tones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            .saved {
-                background: #FFFC00;
-                border-radius: 100px;
-                width: 66px;
-                height:28px;
-                border: none;
-                justify-content: center;
-                align-items: center;
-                font-family: 'Avenir Next';
-                font-style: normal;
-                font-weight: 600;
-                font-size: 12px;
-                color: #845D00;
-                margin-top: 14px;
-                margin-right: 5px;
-                margin-bottom: 17px;
-            }
-        </style>
-    </head>
-    <html>
-    <body>
-    <div class="leftpanel"><img class="ghost" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6I2ZmZjt9PC9zdHlsZT48L2RlZnM+PHRpdGxlPjFBcnRib2FyZCAxIGNvcHkgMjwvdGl0bGU+PGcgaWQ9IlBSSU1BUllfLV9HSE9TVCIgZGF0YS1uYW1lPSJQUklNQVJZIC0gR0hPU1QiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQxNy45MywzNDAuNzFjLTYwLjYxLTI5LjM0LTcwLjI3LTc0LjY0LTcwLjctNzgtLjUyLTQuMDctMS4xMS03LjI3LDMuMzgtMTEuNDEsNC4zMy00LDIzLjU0LTE1Ljg5LDI4Ljg3LTE5LjYxLDguODEtNi4xNiwxMi42OS0xMi4zMSw5LjgzLTE5Ljg3LTItNS4yMy02Ljg3LTcuMi0xMi03LjJhMjIuMywyMi4zLDAsMCwwLTQuODEuNTRjLTkuNjgsMi4xLTE5LjA4LDYuOTUtMjQuNTIsOC4yNmE4LjU2LDguNTYsMCwwLDEtMiwuMjdjLTIuOSwwLTQtMS4yOS0zLjcyLTQuNzguNjgtMTAuNTgsMi4xMi0zMS4yMy40NS01MC41Mi0yLjI5LTI2LjU0LTEwLjg1LTM5LjY5LTIxLTUxLjMyQzMxNi44LDEwMS40MywyOTQsNzcuMiwyNTAsNzcuMlMxODMuMjMsMTAxLjQzLDE3OC4zNSwxMDdjLTEwLjE4LDExLjYzLTE4LjczLDI0Ljc4LTIxLDUxLjMyLTEuNjcsMTkuMjktLjE3LDM5LjkzLjQ1LDUwLjUyLjIsMy4zMi0uODIsNC43OC0zLjcyLDQuNzhhOC42NCw4LjY0LDAsMCwxLTItLjI3Yy01LjQzLTEuMzEtMTQuODMtNi4xNi0yNC41MS04LjI2YTIyLjMsMjIuMywwLDAsMC00LjgxLS41NGMtNS4xNSwwLTEwLDItMTIsNy4yLTIuODYsNy41NiwxLDEzLjcxLDkuODQsMTkuODcsNS4zMywzLjcyLDI0LjU0LDE1LjYsMjguODcsMTkuNjEsNC40OCw0LjE0LDMuOSw3LjM0LDMuMzgsMTEuNDEtLjQzLDMuNDEtMTAuMSw0OC43MS03MC43LDc4LTMuNTUsMS43Mi05LjU5LDUuMzYsMS4wNiwxMS4yNCwxNi43Miw5LjI0LDI3Ljg1LDguMjUsMzYuNSwxMy44Miw3LjM0LDQuNzMsMywxNC45Myw4LjM0LDE4LjYxLDYuNTYsNC41MywyNS45NS0uMzIsNTEsNy45NSwyMSw2LjkyLDMzLjc2LDI2LjQ3LDcxLDI2LjQ3czUwLjM3LTE5LjY0LDcxLTI2LjQ3YzI1LTguMjcsNDQuNDMtMy40Miw1MS03Ljk1LDUuMzMtMy42OCwxLTEzLjg4LDguMzQtMTguNjEsOC42NS01LjU3LDE5Ljc3LTQuNTgsMzYuNS0xMy44MkM0MjcuNTIsMzQ2LjA3LDQyMS40OCwzNDIuNDMsNDE3LjkzLDM0MC43MVoiLz48cGF0aCBkPSJNNDQ0LjMsMzM3LjI2Yy0yLjcyLTcuNC03LjktMTEuMzYtMTMuOC0xNC42NC0xLjExLS42NS0yLjEzLTEuMTctMy0xLjU3LTEuNzYtLjkxLTMuNTYtMS43OS01LjM1LTIuNzItMTguMzktOS43NS0zMi43NS0yMi4wNS00Mi43MS0zNi42M2E4My4wNiw4My4wNiwwLDAsMS03LjMzLTEzYy0uODUtMi40My0uODEtMy44MS0uMi01LjA3YTguMjUsOC4yNSwwLDAsMSwyLjM1LTIuNDVjMy4xNi0yLjA5LDYuNDItNC4yMSw4LjYzLTUuNjQsMy45NC0yLjU1LDcuMDYtNC41Nyw5LjA3LTYsNy41NS01LjI4LDEyLjgzLTEwLjg5LDE2LjEzLTE3LjE2QTM0LjE3LDM0LjE3LDAsMCwwLDQwOS43OCwyMDRjLTUtMTMuMTYtMTcuNDMtMjEuMzMtMzIuNDktMjEuMzNhNDQuNzUsNDQuNzUsMCwwLDAtOS40NSwxYy0uODMuMTgtMS42Ni4zNy0yLjQ3LjU4LjE0LTktLjA2LTE4LjUtLjg2LTI3Ljg1LTIuODQtMzIuODctMTQuMzUtNTAuMS0yNi4zNS02My44NEExMDUsMTA1LDAsMCwwLDMxMS4zNyw3MUMyOTMuMTYsNjAuNiwyNzIuNTEsNTUuMzIsMjUwLDU1LjMyUzIwNi45NCw2MC42LDE4OC43MSw3MWExMDQuNjIsMTA0LjYyLDAsMCwwLTI2Ljg0LDIxLjZjLTEyLDEzLjc0LTIzLjUxLDMxLTI2LjM1LDYzLjg0LS44LDkuMzUtMSwxOC45LS44NywyNy44NS0uODEtLjIxLTEuNjMtLjQtMi40Ni0uNThhNDQuNzUsNDQuNzUsMCwwLDAtOS40NS0xYy0xNS4wNywwLTI3LjUyLDguMTctMzIuNSwyMS4zM2EzNC4yMSwzNC4yMSwwLDAsMCwxLjY1LDI4LjQxYzMuMzEsNi4yNyw4LjU5LDExLjg4LDE2LjE0LDE3LjE2LDIsMS40LDUuMTMsMy40Miw5LjA3LDYsMi4xMywxLjM4LDUuMjQsMy40LDguMjksNS40MmE4LjksOC45LDAsMCwxLDIuNjYsMi42N2MuNjQsMS4zMS42NiwyLjcyLS4yOSw1LjMyYTgyLjI5LDgyLjI5LDAsMCwxLTcuMjEsMTIuNzNjLTkuNzQsMTQuMjUtMjMuNjgsMjYuMzMtNDEuNDgsMzYtOS40Myw1LTE5LjIzLDguMzQtMjMuMzcsMTkuNTktMy4xMiw4LjQ5LTEuMDgsMTguMTUsNi44NSwyNi4yOWgwYTM5LjYzLDM5LjYzLDAsMCwwLDEwLDcuNTcsMTA4LjM1LDEwOC4zNSwwLDAsMCwyNC40Nyw5Ljc5LDE2LjE2LDE2LjE2LDAsMCwxLDQuOTQsMi4yMWMyLjg5LDIuNTMsMi40OCw2LjM0LDYuMzMsMTEuOTJhMjcuOCwyNy44LDAsMCwwLDcuMjQsNy4zNmM4LjA4LDUuNTgsMTcuMTYsNS45MywyNi43OCw2LjMsOC42OS4zMywxOC41NC43MSwyOS43OSw0LjQyLDQuNjYsMS41NCw5LjUsNC41MiwxNS4xMSw4LDEzLjQ3LDguMjgsMzEuOTEsMTkuNjEsNjIuNzcsMTkuNjFzNDkuNDMtMTEuMzksNjMtMTkuN2M1LjU3LTMuNDIsMTAuMzgtNi4zNywxNC45MS03Ljg3LDExLjI1LTMuNzIsMjEuMS00LjA5LDI5Ljc5LTQuNDIsOS42Mi0uMzcsMTguNy0uNzIsMjYuNzgtNi4zYTI3Ljg5LDI3Ljg5LDAsMCwwLDguMjQtOWMyLjc3LTQuNzEsMi43LTgsNS4zLTEwLjNhMTUuMzIsMTUuMzIsMCwwLDEsNC42NC0yLjEyLDEwOC43NiwxMDguNzYsMCwwLDAsMjQuOC05Ljg4QTM5LDM5LDAsMCwwLDQzNy45NCwzNjNsLjEtLjEyQzQ0NS40OCwzNTQuOTIsNDQ3LjM1LDM0NS41NCw0NDQuMywzMzcuMjZaTTQxNi44NywzNTJjLTE2LjczLDkuMjQtMjcuODUsOC4yNS0zNi41LDEzLjgyLTcuMzUsNC43My0zLDE0LjkzLTguMzQsMTguNjEtNi41Niw0LjUzLTI1Ljk1LS4zMi01MSw3Ljk1LTIwLjY2LDYuODMtMzMuODQsMjYuNDctNzEsMjYuNDdTMjAwLDM5OS4yNSwxNzksMzkyLjMzYy0yNS04LjI3LTQ0LjQzLTMuNDItNTEtNy45NS01LjMzLTMuNjgtMS0xMy44OC04LjM0LTE4LjYxQzExMSwzNjAuMiw5OS44OCwzNjEuMTksODMuMTYsMzUyYy0xMC42NS01Ljg4LTQuNjEtOS41Mi0xLjA2LTExLjI0LDYwLjYtMjkuMzQsNzAuMjctNzQuNjQsNzAuNy03OCwuNTItNC4wNywxLjEtNy4yNy0zLjM4LTExLjQxLTQuMzMtNC0yMy41NC0xNS44OS0yOC44Ny0xOS42MS04LjgyLTYuMTYtMTIuNy0xMi4zMS05Ljg0LTE5Ljg3LDItNS4yMyw2Ljg4LTcuMiwxMi03LjJhMjIuMywyMi4zLDAsMCwxLDQuODEuNTRjOS42OCwyLjEsMTkuMDgsNi45NSwyNC41MSw4LjI2YTguNjQsOC42NCwwLDAsMCwyLC4yN2MyLjksMCwzLjkyLTEuNDYsMy43Mi00Ljc4LS42Mi0xMC41OS0yLjEyLTMxLjIzLS40NS01MC41MiwyLjI5LTI2LjU0LDEwLjg0LTM5LjY5LDIxLTUxLjMyLDQuODgtNS41OSwyNy44MS0yOS44Miw3MS42Ni0yOS44MlMzMTYuOCwxMDEuNDMsMzIxLjY4LDEwN2MxMC4xNywxMS42MywxOC43MywyNC43OCwyMSw1MS4zMiwxLjY3LDE5LjI5LjIzLDM5Ljk0LS40NSw1MC41Mi0uMjMsMy40OS44Miw0Ljc4LDMuNzIsNC43OGE4LjU2LDguNTYsMCwwLDAsMi0uMjdjNS40NC0xLjMxLDE0Ljg0LTYuMTYsMjQuNTItOC4yNmEyMi4zLDIyLjMsMCwwLDEsNC44MS0uNTRjNS4xNSwwLDEwLDIsMTIsNy4yLDIuODYsNy41Ni0xLDEzLjcxLTkuODMsMTkuODctNS4zMywzLjcyLTI0LjU0LDE1LjYtMjguODcsMTkuNjEtNC40OSw0LjE0LTMuOSw3LjM0LTMuMzgsMTEuNDEuNDMsMy40MSwxMC4wOSw0OC43MSw3MC43LDc4QzQyMS40OCwzNDIuNDMsNDI3LjUyLDM0Ni4wNyw0MTYuODcsMzUyWiIvPjwvZz48L3N2Zz4="><ul><li><a href="html/faq.html">Frequently Asked Questions</a></li><li><a href="html/account.html">Login History and Account Information</a></li><li><a href="html/snapchat_plus.html">Snapchat+ and Other Platform Purchases</a></li><li><a href="html/snap_history.html">Snap History Metadata</a></li><li><a href="html/chat_history.html">Chat History Metadata</a></li><li><a href="html/user_profile.html">User Profile</a></li><li><a href="html/snap_pro.html">Public Profiles</a></li><li><a href="html/friends.html">Friends</a></li><li><a href="html/ranking.html">Statistics &amp; Ranking</a></li><li><a href="html/account_history.html">Account History</a></li><li><a href="html/location_history.html">Location</a></li><li><a href="html/search_history.html">Search History</a></li><li><a href="html/terms_history.html">Terms History</a></li><li><a href="html/subscriptions.html">Subscriptions</a></li><li><a href="html/in_app_surveys.html">In-app Surveys</a></li><li><a href="html/talk_history.html">Talk History</a></li><li><a href="html/snap_ads.html">Ads Manager</a></li><li><a href="html/snap_map_places_history.html">Snap Map Places</a></li><li><a href="html/feature_emails.html">Communities</a></li></ul></div><div class="rightpanel"><p><h1>Frequently Asked Questions</h1><h3>What information is available in "Download My Data"?</h3><p>In this HTML file, you will find the specific data that you selected for export in ‘My Data’ (also known as “Download Your Data”). Depending on what you selected, this may include your login history, Snap history, Chat history, content shared with My AI, Friends, Spotlight content, purchase history, user profile, location history, and other information. You can browse the different sections by clicking the links on the left. We’ve provided some information to help you understand the data in this file, but <a href="https://help.snapchat.com/hc/?utm_source=dmd&utm_medium=info&utm_campaign=faq">contact us</a> if you have any questions.</p><p>If you selected the option to export your Memories, Chat Media, or Shared Stories, you can find the media in various folders that are created when you unzip the ‘My Data’ zip file.</p><p>If you selected the option to export JSON files, please unzip the ‘My Data’ zip file to locate your JSON files within the designated folder.</p><h3>What if I think some information is missing?</h3><p>We try to make sure your newest information is in Download My Data, but sometimes there’s a delay before we can include it. If you think some information — like recent Chat or Snap history — is missing, try downloading your data again in a day or two. If you still don’t see it and the information here doesn’t answer your questions, <a href="https://help.snapchat.com/hc/requests/new?utm_source=dmd&utm_medium=missing&utm_campaign=faq">contact us</a>!</p><p>If a section is missing from this HTML file, it means you either have no data available for that section or you did not select the specific section in the option under ‘Select data to include’ when you requested a copy of your data.</p><p>Keep in mind that we store different types of information for different periods of time. That means that you may not be able to access all the information that was collected since you first became a Snapchatter, either in Download My Data or in-App. Also, the types of information that we collect, store, and retain may change over time, as we add and remove certain features. For more information on how long we retain information about you, please see the “How Long We Keep Your Information” section of our <a href="https://www.snap.com/en-US/privacy/privacy-policy#how-long-we-keep-information">Privacy Policy</a>.</p><p>Check out our <a href="https://help.snapchat.com/hc/articles/7012334940948?utm_source=dmd&utm_medium=missing&utm_campaign=faq">Support page</a> for more information on when we delete Snaps and Chats.</p><h3>What other information can I access?</h3><p>In addition to what you can see in your HTML file and the various media folders (based on your Media Export selections), you can view certain account information in the Snapchat app, including your name, username, birthday, mobile number, email, Snapscore, Snapchatters you've blocked, Memories, Bitmoji, Snapcode, your orders (like custom Filters and Lenses), and information about Spectacles. For the latest information on how long we store different types of content, check out <a href="https://help.snapchat.com/hc/articles/7012334940948?utm_source=dmd&utm_medium=oth&utm_campaign=faq">this support article</a>.</p><h3>How can I control my information?</h3><p>Control over your information and settings is a core part of the Snapchat experience. If you are here, you have used our Download My Data tool to see the types of information we store about you. We also offer other tools to access, update, and delete your information (and much more), which are further described in our Privacy Policy under the <a href="https://www.snap.com/privacy/privacy-policy#control-over-your-information">“Control Over Your Information”</a> section.</p><h3>How is my information shared?</h3><p>When we share information, it’s usually because you ask us to — like when you want to post to Spotlight or send a Chat to a friend — or because we need to share your information to provide our services or comply with the law. For more detail about our information sharing, please see the <a href="https://www.snap.com/privacy/privacy-policy#how-we-share-information">“How We Share Information”</a> section of our Privacy Policy.</p><h3>What categories and/or specific pieces of personal information has Snap collected about me?</h3><p>You can review our <a href="https://www.snap.com/en-US/privacy/privacy-policy/">Privacy Policy</a> and <a href="https://www.snap.com/en-US/privacy/us-state-privacy-notice">U.S. State Privacy Notice</a> to better understand the categories of information we collect. Download your data for the specifics!</p><h3>I have another privacy question.</h3><p>We’d love to provide an answer! Go <a href="https://help.snapchat.com/hc/articles/7012357237396?utm_source=dmd&utm_medium=pq&utm_campaign=faq">here</a> for more privacy FAQs, or <a href="https://help.snapchat.com/hc/p/5749439348080640-help-topic?utm_source=dmd&utm_medium=pq&utm_campaign=faq">here</a> to ask us directly.</p></p></div></body>
+    <!-- Packages -->
+    <section id="packages" class="packages-bg">
+        <div class="packages-container">
+            <div class="section-header">
+                <span>Transparent Pricing</span>
+                <h2>Design Packages</h2>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div>
+                        <h3>Essential Design</h3>
+                        <div class="price-tag">₹1,100 / sq.ft</div>
+                        <ul class="package-features">
+                            <li>2D Space Planning & Floor Layout</li>
+                            <li>Standard Laminate Modular Kitchen</li>
+                            <li>Basic False Ceiling & LED Lighting</li>
+                            <li>1 Master Wardrobe & TV Unit</li>
+                            <li>30-Day Execution Timeline</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn" style="text-align:center;">Choose Essential</a>
+                </div>
+
+                <div class="package-card featured">
+                    <span class="badge">Most Popular</span>
+                    <div>
+                        <h3>Signature Home</h3>
+                        <div class="price-tag">₹1,650 / sq.ft</div>
+                        <ul class="package-features">
+                            <li>Full 3D Photorealistic Renders</li>
+                            <li>Acrylic / PU Finish Modular Kitchen</li>
+                            <li>Designer Ceiling with Cove & Profile Lights</li>
+                            <li>All Bedrooms Wardrobes & Beds</li>
+                            <li>Wall Paneling & Color Consultation</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn" style="text-align:center;">Choose Signature</a>
+                </div>
+
+                <div class="package-card">
+                    <div>
+                        <h3>Luxury Turnkey</h3>
+                        <div class="price-tag">₹2,400+ / sq.ft</div>
+                        <ul class="package-features">
+                            <li>Bespoke Furniture & Veneer Finishes</li>
+                            <li>Italian Marble / Quartz Countertops</li>
+                            <li>Smart Home Lighting Automation</li>
+                            <li>Soft Furnishings, Curtains & Decor</li>
+                            <li>Dedicated Site Supervision</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn" style="text-align:center;">Choose Luxury</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Budget Estimator -->
+    <section id="estimator">
+        <div class="section-header">
+            <span>Instant Quote</span>
+            <h2>Live Interior Budget Estimator</h2>
+        </div>
+        <div class="estimator-box">
+            <div>
+                <div class="form-group">
+                    <label for="homeType">1. Select Property Configuration</label>
+                    <select id="homeType" onchange="updateAreaDefault(); calculateEstimate();">
+                        <option value="650">1 BHK Apartment (~650 sq.ft)</option>
+                        <option value="950" selected>2 BHK Apartment (~950 sq.ft)</option>
+                        <option value="1350">3 BHK Apartment (~1,350 sq.ft)</option>
+                        <option value="2000">4 BHK / Independent Villa (~2,000 sq.ft)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="carpetArea">2. Carpet Area: <strong id="areaValue">950</strong> sq.ft</label>
+                    <input type="range" id="carpetArea" min="400" max="3500" step="50" value="950" oninput="document.getElementById('areaValue').innerText = this.value; calculateEstimate();">
+                    <div class="range-display">
+                        <span>400 sq.ft</span>
+                        <span>3,500 sq.ft</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="packageTier">3. Finish & Material Quality</label>
+                    <select id="packageTier" onchange="calculateEstimate()">
+                        <option value="1100">Essential (Standard Laminate - ₹1,100/sq.ft)</option>
+                        <option value="1650" selected>Signature (Acrylic / Premium - ₹1,650/sq.ft)</option>
+                        <option value="2400">Luxury (Veneer / PU & Custom - ₹2,400/sq.ft)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>4. Additional Scope (Optional)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" class="addon" value="45000" onchange="calculateEstimate()"> False Ceiling (+₹45k)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" class="addon" value="35000" onchange="calculateEstimate()"> Full Home Painting (+₹35k)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" class="addon" value="60000" onchange="calculateEstimate()"> Designer Lighting (+₹60k)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="estimate-result">
+                <h4>Estimated Project Budget</h4>
+                <div class="total-amount" id="totalCost">₹15.68 Lakhs</div>
+                <p class="estimate-note" id="rangeCost">Approx. range: ₹14.90L – ₹16.45L depending on hardware & custom finishes.</p>
+                <a href="#contact" class="btn" onclick="prefillInquiry()">Book Free Site Visit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="section-header">
+            <span>Start Your Project</span>
+            <h2>Book a Consultation</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-details">
+                <h3>Arfiya Interior Designer</h3>
+                <p>Transform your empty flat or home into a well-planned, welcoming space. Reach out for 2D floor plan reviews, material samples, and on-site measurements.</p>
+                <p><strong>Studio Location:</strong> Bhatkal, Karnataka</p>
+                <p><strong>Working Hours:</strong> Mon – Sat, 10:00 AM – 8:00 PM</p>
+                <p><strong>Services:</strong> 2D Layouts, 3D Visualization, Modular Kitchens, Wardrobes & Full Turnkey Execution.</p>
+            </div>
+            <form class="contact-form" onsubmit="submitForm(event)">
+                <input type="text" id="clientName" placeholder="Your Full Name" required>
+                <input type="tel" id="clientPhone" placeholder="Phone / WhatsApp Number" required>
+                <textarea id="clientMsg" rows="4" placeholder="Tell us about your home (e.g., 2 BHK, location, expected timeline)..." required></textarea>
+                <button type="submit" class="btn" style="width:100%;">Send Inquiry</button>
+                <p id="formFeedback" style="color: var(--accent); font-weight: 600; margin-top: 0.8rem; display: none;"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Arfiya Interior Designer. All Rights Reserved.</p>
+    </footer>
+
     <script>
+        function updateAreaDefault() {
+            const selectedArea = document.getElementById('homeType').value;
+            document.getElementById('carpetArea').value = selectedArea;
+            document.getElementById('areaValue').innerText = selectedArea;
+        }
 
-        const navigationItems = document.querySelectorAll('.leftpanel li');
-        navigationItems.forEach(item => {
-            const link = item.querySelector('a');
-            const linkHref = link.getAttribute('href');
-            const currentUrl = window.location.pathname;
+        function calculateEstimate() {
+            const area = parseInt(document.getElementById('carpetArea').value);
+            const rate = parseInt(document.getElementById('packageTier').value);
+            let total = area * rate;
 
-            if (currentUrl.endsWith(linkHref)) {
-                item.classList.add('active'); // Add 'active' class to the <li> element
-            }
-
-            item.addEventListener('click', function(event) {
-                event.preventDefault();
-                if(currentUrl.includes("subpage")){
-                    const newHref = "../"+linkHref;
-                     // Navigate to the new HTML page from one of the chat/snap subpages
-                    window.location.href = newHref;
-                }else{
-                    // Navigate to the new HTML page
-                    window.location.href = linkHref;
-                }
+            const addons = document.querySelectorAll('.addon:checked');
+            addons.forEach(item => {
+                total += parseInt(item.value);
             });
-        });
 
+            const lakhs = (total / 100000).toFixed(2);
+            const minLakhs = ((total * 0.95) / 100000).toFixed(2);
+            const maxLakhs = ((total * 1.05) / 100000).toFixed(2);
 
+            document.getElementById('totalCost').innerText = `₹${lakhs} Lakhs`;
+            document.getElementById('rangeCost').innerText = `Approx. range: ₹${minLakhs}L – ₹${maxLakhs}L depending on hardware & custom finishes.`;
+        }
 
-        // Scroll to the active navigation item on page load
-        window.addEventListener('DOMContentLoaded', () => {
-            const activeLink = document.querySelector('.leftpanel li.active');
-            if (activeLink) {
-                const linkRect = activeLink.getBoundingClientRect();
-                if (linkRect.top < 0 || linkRect.bottom > window.innerHeight) {
-                    activeLink.scrollIntoView({ behavior: 'auto' });
-                }
-            }
-        });
-    </script></html>
+        function prefillInquiry() {
+            const area = document.getElementById('carpetArea').value;
+            const cost = document.getElementById('totalCost').innerText;
+            document.getElementById('clientMsg').value = `Hi Arfiya Interior Designer, I checked the estimator for a ${area} sq.ft home (${cost}). I'd like to schedule a consultation.`;
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value;
+            const feedback = document.getElementById('formFeedback');
+            feedback.style.display = 'block';
+            feedback.innerText = `Thank you, ${name}! Your consultation request has been noted. We will contact you shortly.`;
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
