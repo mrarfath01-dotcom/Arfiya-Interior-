@@ -1,671 +1,403 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arfiya Interior Designer | Bespoke Residential Spaces</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #FAF8F5;
-            --bg-secondary: #F2EDE4;
-            --text-dark: #1E1C1A;
-            --text-muted: #66605B;
-            --accent: #A67C52;
-            --accent-hover: #8C653F;
-            --white: #FFFFFF;
-            --border: #E2DBD0;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arfiya Interior Designer | Mohammad Arfath</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2EBE1',
+            bronze: '#A67C52',
+            bronzeDark: '#8C653E',
+            charcoal: '#1F1D1A',
+            muted: '#5C5750',
+          }
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        h1, h2, h3, .brand {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Navigation */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(250, 248, 245, 0.95);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border);
-            padding: 1.2rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            text-decoration: none;
-            letter-spacing: 0.5px;
-        }
-
-        .brand span {
-            color: var(--accent);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--accent);
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--white);
-            padding: 0.8rem 1.8rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            border: none;
-            cursor: pointer;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .btn:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 6rem 5% 5rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .hero-text h1 {
-            font-size: 3.4rem;
-            line-height: 1.15;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-text p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            max-width: 500px;
-        }
-
-        .hero-image {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            aspect-ratio: 4/3;
-            background-color: var(--bg-secondary);
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Section Common */
-        section {
-            padding: 5rem 5%;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .section-header span {
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-top: 0.5rem;
-        }
-
-        /* Portfolio Grid */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 2rem;
-        }
-
-        .portfolio-card {
-            background: var(--white);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .portfolio-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.06);
-        }
-
-        .portfolio-img {
-            height: 250px;
-            width: 100%;
-            object-fit: cover;
-            background: var(--bg-secondary);
-        }
-
-        .portfolio-info {
-            padding: 1.5rem;
-        }
-
-        .portfolio-info span {
-            font-size: 0.8rem;
-            color: var(--accent);
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .portfolio-info h3 {
-            font-size: 1.4rem;
-            margin: 0.4rem 0 0.6rem;
-        }
-
-        .portfolio-info p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-
-        /* Design Packages */
-        .packages-bg {
-            background-color: var(--bg-secondary);
-            max-width: 100%;
-        }
-
-        .packages-container {
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .packages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .package-card {
-            background: var(--white);
-            padding: 2.5rem 2rem;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .package-card.featured {
-            border: 2px solid var(--accent);
-            position: relative;
-        }
-
-        .badge {
-            position: absolute;
-            top: -12px;
-            right: 20px;
-            background: var(--accent);
-            color: var(--white);
-            padding: 0.2rem 0.8rem;
-            font-size: 0.75rem;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-
-        .package-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .price-tag {
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 1.2rem;
-        }
-
-        .package-features {
-            list-style: none;
-            margin-bottom: 2rem;
-        }
-
-        .package-features li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid #F2EFEA;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        .package-features li::before {
-            content: "✓ ";
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        /* Live Budget Estimator */
-        .estimator-box {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 3rem;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 3rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .form-group select, .form-group input[type="range"] {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 1rem;
-            background: var(--bg-primary);
-        }
-
-        .range-display {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-top: 0.4rem;
-        }
-
-        .checkbox-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 0.5rem;
-        }
-
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.92rem;
-            background: var(--bg-primary);
-            padding: 0.5rem 0.9rem;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            cursor: pointer;
-        }
-
-        .estimate-result {
-            background: var(--bg-secondary);
-            padding: 2.5rem;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .estimate-result h4 {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .total-amount {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.6rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin: 0.5rem 0;
-        }
-
-        .estimate-note {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-bottom: 1.8rem;
-        }
-
-        /* Contact & Footer */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            background: var(--white);
-            padding: 3rem;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .contact-details p {
-            margin: 1rem 0;
-            color: var(--text-muted);
-        }
-
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 0.9rem;
-            margin-bottom: 1rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-family: inherit;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2.5rem 5%;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 850px) {
-            .hero, .estimator-box, .contact-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-            nav ul {
-                display: none;
-            }
-        }
-    </style>
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="bg-cream text-charcoal font-sans antialiased">
 
-    <header>
-        <a href="#" class="brand">Arfiya <span>Interior Designer</span></a>
-        <nav>
-            <ul>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#packages">Packages</a></li>
-                <li><a href="#estimator">Budget Estimator</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-        <a href="#estimator" class="btn">Get Estimate</a>
-    </header>
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-bronze/15">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#" class="font-serif text-2xl font-bold leading-tight text-charcoal">
+        Arfiya <span class="text-bronze block sm:inline">Interior Designer</span>
+      </a>
+      <a href="#estimator" class="bg-bronze hover:bg-bronzeDark text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition shadow-sm">
+        Get Estimate
+      </a>
+    </div>
+  </header>
 
-    <!-- Hero -->
-    <div class="hero">
-        <div class="hero-text">
-            <h1>Crafting Warm, Functional & Timeless Homes</h1>
-            <p>Tailored 2D/3D spatial layouts, modular kitchens, and complete turnkey residential interiors designed around your lifestyle and budget.</p>
-            <a href="#portfolio" class="btn">Explore Our Work</a>
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-5 pt-10 pb-16 md:py-20">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.12] tracking-tight text-charcoal">
+          Crafting Warm, Functional &amp; Timeless Homes
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed">
+          Tailored 2D/3D spatial layouts, modular kitchens, and complete turnkey residential interiors designed around your lifestyle and budget.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="#portfolio" class="bg-bronze hover:bg-bronzeDark text-white font-semibold px-7 py-3.5 rounded-lg transition shadow-sm">
+            Explore Our Work
+          </a>
+          <a href="#consultation" class="border border-bronze/40 hover:border-bronze text-charcoal font-semibold px-7 py-3.5 rounded-lg transition">
+            Book Consultation
+          </a>
         </div>
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="Modern Warm Living Room Design">
-        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-lg border border-bronze/15">
+        <img
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
+          alt="Warm contemporary living room interior"
+          class="w-full h-72 sm:h-96 object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Residential Portfolio -->
+  <section id="portfolio" class="py-16 bg-sand/60 border-y border-bronze/10">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-xl mx-auto">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-bronze">Selected Works</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Residential Portfolio</h2>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-bronze/10">
+          <img
+            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
+            alt="Minimalist Earthen Lounge"
+            class="w-full h-56 object-cover"
+          />
+          <div class="p-6">
+            <span class="text-xs font-bold tracking-wider uppercase text-bronze">Living Room</span>
+            <h3 class="font-serif text-2xl font-bold mt-1.5">Minimalist Earthen Lounge</h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Custom walnut TV console, warm cove lighting, and acoustic wall paneling crafted for open family gatherings.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-bronze/10">
+          <img
+            src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+            alt="Parallel Matte-Finish Kitchen"
+            class="w-full h-56 object-cover"
+          />
+          <div class="p-6">
+            <span class="text-xs font-bold tracking-wider uppercase text-bronze">Modular Kitchen</span>
+            <h3 class="font-serif text-2xl font-bold mt-1.5">Parallel Matte-Finish Kitchen</h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Ergonomic L-shaped layout with soft-close tandem drawers, quartz countertop, and concealed tall pantry units.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-bronze/10">
+          <img
+            src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80"
+            alt="Serene Master Suite"
+            class="w-full h-56 object-cover"
+          />
+          <div class="p-6">
+            <span class="text-xs font-bold tracking-wider uppercase text-bronze">Bedroom</span>
+            <h3 class="font-serif text-2xl font-bold mt-1.5">Serene Master Suite</h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Floor-to-ceiling sliding wardrobe, upholstered headboard with integrated reading lights, and calm neutral tones.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Packages -->
+  <section id="packages" class="py-16 max-w-6xl mx-auto px-5">
+    <div class="text-center max-w-xl mx-auto">
+      <p class="text-xs font-bold tracking-[0.2em] uppercase text-bronze">Transparent Pricing</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Design Packages</h2>
     </div>
 
-    <!-- Portfolio -->
-    <section id="portfolio">
-        <div class="section-header">
-            <span>Selected Works</span>
-            <h2>Residential Portfolio</h2>
+    <div class="mt-12 grid md:grid-cols-3 gap-8 items-stretch">
+      <!-- Essential -->
+      <div class="bg-white rounded-2xl p-7 border border-bronze/15 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-bold">Essential Design</h3>
+          <p class="text-2xl font-bold text-bronze mt-2">₹1,100 <span class="text-base font-normal text-muted">/ sq.ft</span></p>
+          <ul class="mt-6 space-y-3 text-sm text-charcoal divide-y divide-bronze/10">
+            <li class="pt-2 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> 2D Space Planning &amp; Floor Layout</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Standard Laminate Modular Kitchen</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Basic False Ceiling &amp; LED Lighting</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> 1 Master Wardrobe &amp; TV Unit</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> 30-Day Execution Timeline</li>
+          </ul>
         </div>
-        <div class="portfolio-grid">
-            <div class="portfolio-card">
-                <img class="portfolio-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Living Room Interior">
-                <div class="portfolio-info">
-                    <span>Living Room</span>
-                    <h3>Minimalist Earthern Lounge</h3>
-                    <p>Custom walnut TV console, warm cove lighting, and acoustic wall paneling crafted for open family gatherings.</p>
-                </div>
-            </div>
-            <div class="portfolio-card">
-                <img class="portfolio-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" alt="Modular Kitchen">
-                <div class="portfolio-info">
-                    <span>Modular Kitchen</span>
-                    <h3>Parallel Matte-Finish Kitchen</h3>
-                    <p>Ergonomic L-shaped layout with soft-close tandem drawers, quartz countertop, and concealed tall pantry units.</p>
-                </div>
-            </div>
-            <div class="portfolio-card">
-                <img class="portfolio-img" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80" alt="Master Bedroom">
-                <div class="portfolio-info">
-                    <span>Bedroom</span>
-                    <h3>Serene Master Suite</h3>
-                    <p>Floor-to-ceiling sliding wardrobe, upholstered headboard with integrated reading lights, and calm neutral tones.</p>
-                </div>
-            </div>
+        <button onclick="selectPackage('1100')" class="mt-8 w-full bg-bronze hover:bg-bronzeDark text-white font-semibold py-3 rounded-lg transition">
+          Choose Essential
+        </button>
+      </div>
+
+      <!-- Signature -->
+      <div class="bg-white rounded-2xl p-7 border-2 border-bronze shadow-md relative flex flex-col justify-between">
+        <span class="absolute -top-3.5 right-6 bg-bronze text-white text-xs font-bold px-3 py-1 rounded-full">
+          Most Popular
+        </span>
+        <div>
+          <h3 class="font-serif text-2xl font-bold">Signature Home</h3>
+          <p class="text-2xl font-bold text-bronze mt-2">₹1,650 <span class="text-base font-normal text-muted">/ sq.ft</span></p>
+          <ul class="mt-6 space-y-3 text-sm text-charcoal divide-y divide-bronze/10">
+            <li class="pt-2 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Full 3D Photorealistic Renders</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Acrylic / PU Finish Modular Kitchen</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Designer Ceiling with Cove &amp; Profile Lights</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> All Bedrooms Wardrobes &amp; Beds</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Wall Paneling &amp; Color Consultation</li>
+          </ul>
         </div>
-    </section>
+        <button onclick="selectPackage('1650')" class="mt-8 w-full bg-bronze hover:bg-bronzeDark text-white font-semibold py-3 rounded-lg transition">
+          Choose Signature
+        </button>
+      </div>
 
-    <!-- Packages -->
-    <section id="packages" class="packages-bg">
-        <div class="packages-container">
-            <div class="section-header">
-                <span>Transparent Pricing</span>
-                <h2>Design Packages</h2>
-            </div>
-            <div class="packages-grid">
-                <div class="package-card">
-                    <div>
-                        <h3>Essential Design</h3>
-                        <div class="price-tag">₹1,100 / sq.ft</div>
-                        <ul class="package-features">
-                            <li>2D Space Planning & Floor Layout</li>
-                            <li>Standard Laminate Modular Kitchen</li>
-                            <li>Basic False Ceiling & LED Lighting</li>
-                            <li>1 Master Wardrobe & TV Unit</li>
-                            <li>30-Day Execution Timeline</li>
-                        </ul>
-                    </div>
-                    <a href="#contact" class="btn" style="text-align:center;">Choose Essential</a>
-                </div>
-
-                <div class="package-card featured">
-                    <span class="badge">Most Popular</span>
-                    <div>
-                        <h3>Signature Home</h3>
-                        <div class="price-tag">₹1,650 / sq.ft</div>
-                        <ul class="package-features">
-                            <li>Full 3D Photorealistic Renders</li>
-                            <li>Acrylic / PU Finish Modular Kitchen</li>
-                            <li>Designer Ceiling with Cove & Profile Lights</li>
-                            <li>All Bedrooms Wardrobes & Beds</li>
-                            <li>Wall Paneling & Color Consultation</li>
-                        </ul>
-                    </div>
-                    <a href="#contact" class="btn" style="text-align:center;">Choose Signature</a>
-                </div>
-
-                <div class="package-card">
-                    <div>
-                        <h3>Luxury Turnkey</h3>
-                        <div class="price-tag">₹2,400+ / sq.ft</div>
-                        <ul class="package-features">
-                            <li>Bespoke Furniture & Veneer Finishes</li>
-                            <li>Italian Marble / Quartz Countertops</li>
-                            <li>Smart Home Lighting Automation</li>
-                            <li>Soft Furnishings, Curtains & Decor</li>
-                            <li>Dedicated Site Supervision</li>
-                        </ul>
-                    </div>
-                    <a href="#contact" class="btn" style="text-align:center;">Choose Luxury</a>
-                </div>
-            </div>
+      <!-- Luxury -->
+      <div class="bg-white rounded-2xl p-7 border border-bronze/15 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-bold">Luxury Turnkey</h3>
+          <p class="text-2xl font-bold text-bronze mt-2">₹2,400+ <span class="text-base font-normal text-muted">/ sq.ft</span></p>
+          <ul class="mt-6 space-y-3 text-sm text-charcoal divide-y divide-bronze/10">
+            <li class="pt-2 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Bespoke Furniture &amp; Veneer Finishes</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Italian Marble / Quartz Countertops</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Smart Home Lighting Automation</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Soft Furnishings, Curtains &amp; Decor</li>
+            <li class="pt-3 flex items-start gap-2"><span class="text-bronze font-bold">✓</span> Dedicated Site Supervision</li>
+          </ul>
         </div>
-    </section>
+        <button onclick="selectPackage('2400')" class="mt-8 w-full bg-bronze hover:bg-bronzeDark text-white font-semibold py-3 rounded-lg transition">
+          Choose Luxury
+        </button>
+      </div>
+    </div>
+  </section>
 
-    <!-- Live Budget Estimator -->
-    <section id="estimator">
-        <div class="section-header">
-            <span>Instant Quote</span>
-            <h2>Live Interior Budget Estimator</h2>
+  <!-- Live Interior Budget Estimator -->
+  <section id="estimator" class="py-16 bg-sand/60 border-y border-bronze/10">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="text-center">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-bronze">Instant Quote</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Live Interior Budget Estimator</h2>
+      </div>
+
+      <div class="mt-10 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-bronze/15 space-y-6">
+        <!-- 1. Configuration -->
+        <div>
+          <label for="configSelect" class="block text-sm font-bold text-charcoal mb-2">
+            1. Select Property Configuration
+          </label>
+          <select id="configSelect" class="w-full rounded-lg border border-bronze/30 bg-cream/40 px-4 py-3 text-sm font-medium focus:outline-none focus:border-bronze">
+            <option value="650">1 BHK Apartment (~650 sq.ft)</option>
+            <option value="950" selected>2 BHK Apartment (~950 sq.ft)</option>
+            <option value="1350">3 BHK Apartment (~1,350 sq.ft)</option>
+            <option value="2200">Independent Villa / Duplex (~2,200 sq.ft)</option>
+          </select>
         </div>
-        <div class="estimator-box">
-            <div>
-                <div class="form-group">
-                    <label for="homeType">1. Select Property Configuration</label>
-                    <select id="homeType" onchange="updateAreaDefault(); calculateEstimate();">
-                        <option value="650">1 BHK Apartment (~650 sq.ft)</option>
-                        <option value="950" selected>2 BHK Apartment (~950 sq.ft)</option>
-                        <option value="1350">3 BHK Apartment (~1,350 sq.ft)</option>
-                        <option value="2000">4 BHK / Independent Villa (~2,000 sq.ft)</option>
-                    </select>
-                </div>
 
-                <div class="form-group">
-                    <label for="carpetArea">2. Carpet Area: <strong id="areaValue">950</strong> sq.ft</label>
-                    <input type="range" id="carpetArea" min="400" max="3500" step="50" value="950" oninput="document.getElementById('areaValue').innerText = this.value; calculateEstimate();">
-                    <div class="range-display">
-                        <span>400 sq.ft</span>
-                        <span>3,500 sq.ft</span>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="packageTier">3. Finish & Material Quality</label>
-                    <select id="packageTier" onchange="calculateEstimate()">
-                        <option value="1100">Essential (Standard Laminate - ₹1,100/sq.ft)</option>
-                        <option value="1650" selected>Signature (Acrylic / Premium - ₹1,650/sq.ft)</option>
-                        <option value="2400">Luxury (Veneer / PU & Custom - ₹2,400/sq.ft)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>4. Additional Scope (Optional)</label>
-                    <div class="checkbox-group">
-                        <label class="checkbox-item">
-                            <input type="checkbox" class="addon" value="45000" onchange="calculateEstimate()"> False Ceiling (+₹45k)
-                        </label>
-                        <label class="checkbox-item">
-                            <input type="checkbox" class="addon" value="35000" onchange="calculateEstimate()"> Full Home Painting (+₹35k)
-                        </label>
-                        <label class="checkbox-item">
-                            <input type="checkbox" class="addon" value="60000" onchange="calculateEstimate()"> Designer Lighting (+₹60k)
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="estimate-result">
-                <h4>Estimated Project Budget</h4>
-                <div class="total-amount" id="totalCost">₹15.68 Lakhs</div>
-                <p class="estimate-note" id="rangeCost">Approx. range: ₹14.90L – ₹16.45L depending on hardware & custom finishes.</p>
-                <a href="#contact" class="btn" onclick="prefillInquiry()">Book Free Site Visit</a>
-            </div>
+        <!-- 2. Carpet Area -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label for="areaSlider" class="text-sm font-bold text-charcoal">
+              2. Carpet Area: <span id="areaValue" class="text-bronze">950</span> sq.ft
+            </label>
+          </div>
+          <input
+            type="range"
+            id="areaSlider"
+            min="400"
+            max="3500"
+            step="25"
+            value="950"
+            class="w-full accent-bronze cursor-pointer"
+          />
+          <div class="flex justify-between text-xs text-muted mt-1">
+            <span>400 sq.ft</span>
+            <span>3,500 sq.ft</span>
+          </div>
         </div>
-    </section>
 
-    <!-- Contact -->
-    <section id="contact">
-        <div class="section-header">
-            <span>Start Your Project</span>
-            <h2>Book a Consultation</h2>
+        <!-- 3. Material Quality -->
+        <div>
+          <label for="tierSelect" class="block text-sm font-bold text-charcoal mb-2">
+            3. Finish &amp; Material Quality
+          </label>
+          <select id="tierSelect" class="w-full rounded-lg border border-bronze/30 bg-cream/40 px-4 py-3 text-sm font-medium focus:outline-none focus:border-bronze">
+            <option value="1100">Essential (Standard Laminate - ₹1,100/sq.ft)</option>
+            <option value="1650" selected>Signature (Acrylic / Premium - ₹1,650/sq.ft)</option>
+            <option value="2400">Luxury (Veneer / PU &amp; Custom - ₹2,400/sq.ft)</option>
+          </select>
         </div>
-        <div class="contact-grid">
-            <div class="contact-details">
-                <h3>Arfiya Interior Designer</h3>
-                <p>Transform your empty flat or home into a well-planned, welcoming space. Reach out for 2D floor plan reviews, material samples, and on-site measurements.</p>
-                <p><strong>Studio Location:</strong> Bhatkal, Karnataka</p>
-                <p><strong>Working Hours:</strong> Mon – Sat, 10:00 AM – 8:00 PM</p>
-                <p><strong>Services:</strong> 2D Layouts, 3D Visualization, Modular Kitchens, Wardrobes & Full Turnkey Execution.</p>
-            </div>
-            <form class="contact-form" onsubmit="submitForm(event)">
-                <input type="text" id="clientName" placeholder="Your Full Name" required>
-                <input type="tel" id="clientPhone" placeholder="Phone / WhatsApp Number" required>
-                <textarea id="clientMsg" rows="4" placeholder="Tell us about your home (e.g., 2 BHK, location, expected timeline)..." required></textarea>
-                <button type="submit" class="btn" style="width:100%;">Send Inquiry</button>
-                <p id="formFeedback" style="color: var(--accent); font-weight: 600; margin-top: 0.8rem; display: none;"></p>
-            </form>
+
+        <!-- 4. Additional Scope -->
+        <div>
+          <p class="text-sm font-bold text-charcoal mb-3">4. Additional Scope (Optional)</p>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-3 p-3 rounded-lg border border-bronze/20 cursor-pointer hover:bg-cream/50">
+              <input type="checkbox" class="addon-check w-4 h-4 accent-bronze" value="45000" />
+              <span class="text-sm font-medium">False Ceiling (+₹45k)</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg border border-bronze/20 cursor-pointer hover:bg-cream/50">
+              <input type="checkbox" class="addon-check w-4 h-4 accent-bronze" value="35000" />
+              <span class="text-sm font-medium">Full Home Painting (+₹35k)</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg border border-bronze/20 cursor-pointer hover:bg-cream/50">
+              <input type="checkbox" class="addon-check w-4 h-4 accent-bronze" value="60000" />
+              <span class="text-sm font-medium">Designer Lighting (+₹60k)</span>
+            </label>
+          </div>
         </div>
-    </section>
 
-    <footer>
-        <p>&copy; 2026 Arfiya Interior Designer. All Rights Reserved.</p>
-    </footer>
+        <!-- Output Box -->
+        <div class="bg-sand/70 rounded-xl p-6 text-center border border-bronze/15">
+          <p class="text-sm font-semibold text-muted">Estimated Project Budget</p>
+          <p id="totalBudget" class="font-serif text-4xl sm:text-5xl font-bold text-charcoal mt-2">
+            ₹15.68 Lakhs
+          </p>
+          <p id="rangeBudget" class="text-xs text-muted mt-2">
+            Approx. range: ₹14.90L – ₹16.45L depending on hardware &amp; custom finishes.
+          </p>
+          <a href="#consultation" onclick="prefillInquiry()" class="inline-block mt-5 bg-bronze hover:bg-bronzeDark text-white text-sm font-semibold px-7 py-3 rounded-lg transition">
+            Book Free Site Visit
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script>
-        function updateAreaDefault() {
-            const selectedArea = document.getElementById('homeType').value;
-            document.getElementById('carpetArea').value = selectedArea;
-            document.getElementById('areaValue').innerText = selectedArea;
-        }
+  <!-- Consultation & Contact Section -->
+  <section id="consultation" class="py-16 max-w-5xl mx-auto px-5">
+    <div class="text-center max-w-xl mx-auto">
+      <p class="text-xs font-bold tracking-[0.2em] uppercase text-bronze">Start Your Project</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Book a Consultation</h2>
+    </div>
 
-        function calculateEstimate() {
-            const area = parseInt(document.getElementById('carpetArea').value);
-            const rate = parseInt(document.getElementById('packageTier').value);
-            let total = area * rate;
+    <div class="mt-10 bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-bronze/15 grid md:grid-cols-2 gap-10">
+      <!-- Studio & Owner Details -->
+      <div class="space-y-4">
+        <h3 class="font-serif text-2xl font-bold">Arfiya Interior Designer</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Transform your empty flat or home into a well-planned, welcoming space. Reach out for 2D floor plan reviews, material samples, and on-site measurements.
+        </p>
 
-            const addons = document.querySelectorAll('.addon:checked');
-            addons.forEach(item => {
-                total += parseInt(item.value);
-            });
+        <div class="pt-2 space-y-3 text-sm">
+          <p>
+            <strong class="text-charcoal">Founder &amp; Principal Designer:</strong>
+            <span class="text-muted">Mohammad Arfath</span>
+          </p>
+          <p>
+            <strong class="text-charcoal">Phone / WhatsApp:</strong>
+            <a href="tel:+919986990546" class="text-bronze font-semibold hover:underline">+91 99869 90546</a>
+          </p>
+          <p>
+            <strong class="text-charcoal">Email:</strong>
+            <a href="mailto:mrarafat01@gmail.com" class="text-bronze font-semibold hover:underline">mrarafat01@gmail.com</a>
+          </p>
+          <p>
+            <strong class="text-charcoal">Studio Location:</strong>
+            <span class="text-muted">Bhatkal, Karnataka</span>
+          </p>
+          <p>
+            <strong class="text-charcoal">Working Hours:</strong>
+            <span class="text-muted">Mon – Sat, 10:00 AM – 8:00 PM</span>
+          </p>
+          <p>
+            <strong class="text-charcoal">Services:</strong>
+            <span class="text-muted">2D Layouts, 3D Visualization, Modular Kitchens, Wardrobes &amp; Full Turnkey Execution.</span>
+          </p>
+        </div>
 
-            const lakhs = (total / 100000).toFixed(2);
-            const minLakhs = ((total * 0.95) / 100000).toFixed(2);
-            const maxLakhs = ((total * 1.05) / 100000).toFixed(2);
+        <div class="pt-3">
+          <a
+            href="https://wa.me/919986990546?text=Hello%20Mohammad%20Arfath%2C%20I%20would%20like%20to%20discuss%20an%20interior%20design%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 border border-bronze text-bronze hover:bg-bronze hover:text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition"
+          >
+            Chat directly on WhatsApp
+          </a>
+        </div>
+      </div>
 
-            document.getElementById('totalCost').innerText = `₹${lakhs} Lakhs`;
-            document.getElementById('rangeCost').innerText = `Approx. range: ₹${minLakhs}L – ₹${maxLakhs}L depending on hardware & custom finishes.`;
-        }
+      <!-- Direct Email Inquiry Form (via FormSubmit) -->
+      <form action="https://formsubmit.co/mrarafat01@gmail.com" method="POST" class="space-y-4">
+        <!-- FormSubmit Settings -->
+        <input type="hidden" name="_subject" value="New Interior Design Inquiry - Arfiya Interior Designer" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
 
-        function prefillInquiry() {
-            const area = document.getElementById('carpetArea').value;
-            const cost = document.getElementById('totalCost').innerText;
-            document.getElementById('clientMsg').value = `Hi Arfiya Interior Designer, I checked the estimator for a ${area} sq.ft home (${cost}). I'd like to schedule a consultation.`;
-        }
+        <div>
+          <label for="clientName" class="sr-only">Your Full Name</label>
+          <input
+            type="text"
+            id="clientName"
+            name="Client Name"
+            required
+            placeholder="Your Full Name"
+            class="w-full rounded-lg border border-bronze/25 px-4 py-3 text-sm focus:outline-none focus:border-bronze"
+          />
+        </div>
 
-        function submitForm(e) {
-            e.preventDefault();
-            const name = document.getElementById('clientName').value;
-            const feedback = document.getElementById('formFeedback');
-            feedback.style.display = 'block';
-            feedback.innerText = `Thank you, ${name}! Your consultation request has been noted. We will contact you shortly.`;
-            e.target.reset();
-        }
-    </script>
-</body>
-</html>
+        <div>
+          <label for="clientPhone" class="sr-only">Phone / WhatsApp Number</label>
+          <input
+            type="tel"
+            id="clientPhone"
+            name="Phone / WhatsApp"
+            required
+            placeholder="Phone / WhatsApp Number"
+            class="w-full rounded-lg border border-bronze/25 px-4 py-3 text-sm focus:outline-none focus:border-bronze"
+          />
+        </div>
+
+        <div>
+          <label for="projectDetails" class="sr-only">Project Details</label>
+          <textarea
+            id="projectDetails"
+            name="Project Details"
+            rows="4"
+            required
+            placeholder="Tell us about your home (e.g., 2 BHK, location, expected timeline)..."
+            class="w-full rounded-lg border border-bronze/25 px-4 py-3 text-sm focus:outline-none focus:border-bronze"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-bronze hover:bg-bronzeDark text-white font-semibold py-3.5 rounded-lg transition shadow-sm"
+        >
+          Send Inquiry
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-bronze/15 py-8 text-center text-xs text-muted px-5 space-y-2">
+    <p class="font-semibold text-charcoal">Arfiya Interior Designer &
